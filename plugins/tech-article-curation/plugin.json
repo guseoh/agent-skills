@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tech-article-curation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Curate Korean tech articles into Obsidian learning notes.",
   "author": {
     "name": "guseoh",
