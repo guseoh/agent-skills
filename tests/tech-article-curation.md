@@ -94,3 +94,9 @@ node "$curationRoot/check-mermaid.mjs" <멱등키-fixture-절대경로> <SNAP-fi
 - SNAP과 멱등성 fixture의 문제 배경·처리 경계·검증 결과·학습 적용 조건을 실제 공개 원문에 근거해 확장했다. SNAP의 6일간 입력 토큰 약 76억/출력 토큰 약 4,520만 감소 및 L4 GPU 서빙 테스트 1,203 requests/s, p50 9.02ms, p99 15.23ms는 [원문](https://toss.tech/article/54329)의 별도 운영/부하 시험 수치다. 멱등키/저장·재시도 흐름은 [토스페이먼츠 원문](https://docs.tosspayments.com/blog/what-is-idempotency)과 대조했다.
 - 기존 보고서의 **332 articles / 24 tests(1 skipped) / Mermaid 파싱 통과는 이 후속 편집 이전의 기록**이다. 이번 편집 후 원본 아카이브 전체 검증·단위 테스트·Mermaid 파싱·Obsidian 렌더링·실제 스케줄러 게시를 재실행했다고 주장하지 않는다. Codex 로컬 dev에서 이 변경을 가져온 뒤 관련 검증을 다시 실행해야 한다.
 - 변경 범위는 스킬 1개, 테스트 fixture 2개, 검증 보고서 1개이며 원본 `guseoh/cs`, GitHub `main`과 스케줄러 설정은 이 Git 작업에서 변경하지 않았다.
+
+## 저장소 이름 변경·임시 브랜치 계약 반영 (2027-01-01)
+
+- `guseoh/cs` → `guseoh/notes` 이름 변경에 맞춰 설명과 링크를 바꾸고, `notes` `main`(`b8b17b0`)의 `AGENTS.md`와 아카이브 README의 매일 저장 프로토콜에 맞춰 `daily-tech` 임시 브랜치의 생성·삭제 절차를 반영했다. 플러그인 버전은 0.1.1이다.
+- 확인: 스킬이 가리키는 `notes` 파일 6개의 GitHub 조회, 패키지 일치·Markdown 구조 검사.
+- 미실행: 실제 글 수집, 문서 생성, 아카이브 검증, 원격 저장과 브랜치 삭제. 위 과거 실행 결과를 이번 변경의 검증으로 옮기지 않는다.

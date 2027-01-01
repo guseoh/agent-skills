@@ -1,6 +1,6 @@
 ---
 name: tech-article-curation
-description: 국내 IT 기업 기술 블로그와 신뢰할 수 있는 한국어 기술 원문을 탐색·검증하고, guseoh/cs의 기존 Obsidian 템플릿에 맞는 학습용 Markdown으로 정리한다. 기술 글 추천·선별·심층 정리·아카이브용 새 문서 준비에 사용한다. Notion 저장, 기존 글 일괄 재작성, 스케줄러 설정·실행 변경에는 사용하지 않는다.
+description: 국내 IT 기업 기술 블로그와 신뢰할 수 있는 한국어 기술 원문을 탐색·검증하고, guseoh/notes의 기존 Obsidian 템플릿에 맞는 학습용 Markdown으로 정리한다. 기술 글 추천·선별·심층 정리·아카이브용 새 문서 준비에 사용한다. Notion 저장, 기존 글 일괄 재작성, 스케줄러 설정·실행 변경에는 사용하지 않는다.
 ---
 
 # Tech article curation
@@ -9,11 +9,12 @@ description: 국내 IT 기업 기술 블로그와 신뢰할 수 있는 한국어
 
 ## 원본 계약부터 확인
 
-기본 대상은 `guseoh/cs`의 `References/Tech Articles/Articles/YYYY/`다. Notion은 조회·저장 대상으로 사용하지 않는다. 작업 전에 최신 기준 리비전과 적용되는 `AGENTS.md`를 확인하고 다음 원본을 같은 리비전에서 읽는다. 유효한 기존 확인은 재사용한다.
+기본 대상은 `guseoh/notes`의 `References/Tech Articles/Articles/YYYY/`다. Notion은 조회·저장 대상으로 사용하지 않는다. 작업 전에 최신 기준 리비전과 적용되는 `AGENTS.md`를 확인하고 다음 원본을 같은 리비전에서 읽는다. 유효한 기존 확인은 재사용한다.
 
-- [아카이브 README](https://github.com/guseoh/cs/blob/main/References/Tech%20Articles/README.md): 파일·태그·추가 전용 정책과 스케줄러 저장 절차.
-- [기술 글 템플릿](https://github.com/guseoh/cs/blob/main/References/Tech%20Articles/기술%20글%20템플릿.md): Properties와 본문 형식.
-- [validate_daily_tech.py](https://github.com/guseoh/cs/blob/main/scripts/validate_daily_tech.py), [preflight_daily_tech.py](https://github.com/guseoh/cs/blob/main/scripts/preflight_daily_tech.py), [CI](https://github.com/guseoh/cs/blob/main/.github/workflows/daily-tech-validation.yml): 현재 검증·URL 정규화·스테이징 제한.
+- [저장소 AGENTS.md](https://github.com/guseoh/notes/blob/main/AGENTS.md): Vault 경계와 Daily Tech 반영·브랜치 규칙.
+- [아카이브 README](https://github.com/guseoh/notes/blob/main/References/Tech%20Articles/README.md): 파일·태그·추가 전용 정책과 매일 저장 프로토콜.
+- [기술 글 템플릿](https://github.com/guseoh/notes/blob/main/References/Tech%20Articles/기술%20글%20템플릿.md): Properties와 본문 형식.
+- [validate_daily_tech.py](https://github.com/guseoh/notes/blob/main/scripts/validate_daily_tech.py), [preflight_daily_tech.py](https://github.com/guseoh/notes/blob/main/scripts/preflight_daily_tech.py), [CI](https://github.com/guseoh/notes/blob/main/.github/workflows/daily-tech-validation.yml): 현재 검증·URL 정규화·스테이징 제한.
 
 가까운 최근 문서 한 편을 형식 참고로 읽되 기존 요약을 새 글의 사실 근거로 사용하지 않는다. 계약을 스킬에 복제하거나 새 분류 체계를 만들지 않는다. 정책/템플릿을 읽을 수 없으면 호환되는 저장 문서라고 주장하지 말고 출처 검토나 보류 초안까지만 진행한다.
 
@@ -28,7 +29,7 @@ description: 국내 IT 기업 기술 블로그와 신뢰할 수 있는 한국어
 
 원본 검증기의 `canonical_url` 규칙을 재사용해 후보 URL과 기존 노트의 `url`을 비교한다. 리다이렉트·원문 canonical도 확인하되 의미 있는 query를 임의 삭제하지 않는다. 같은 글의 별칭 URL·재발행/번역·제목 중복이 의심되면 관련 문서와 원문까지 대조한다. 제목 일치만으로 동일 글이라고 단정하지 않는다.
 
-로컬 복제본에서 기존 URL 메타데이터에 접근할 수 있으면 이번 후보 묶음을 한 번 대조한다. **GitHub 연결에서 기존 기사·URL을 개별 전수 조회하거나 전체 URL 수집을 반복하지 않는다. 사전 전수 대조를 신규 글 스테이징의 완료 조건으로 만들지 않는다.** 원격에서는 후보 URL/관련 제목만 좁혀 검색한다. 검색 결과 부재는 유일성 증거가 아니며, 최종 유일성은 신규 글 스테이징 후 원본 프로토콜의 전체 아카이브 CI로 확인한다. 진행 중인 `daily-tech` 변경과 다른 수집 작업의 후보도 가능한 범위에서 확인하고, 확인하지 못한 범위를 보고한다.
+로컬 복제본에서 기존 URL 메타데이터에 접근할 수 있으면 이번 후보 묶음을 한 번 대조한다. **GitHub 연결에서 기존 기사·URL을 개별 전수 조회하거나 전체 URL 수집을 반복하지 않는다. 사전 전수 대조를 신규 글 스테이징의 완료 조건으로 만들지 않는다.** 원격에서는 후보 URL/관련 제목만 좁혀 검색한다. 검색 결과 부재는 유일성 증거가 아니며, 최종 유일성은 신규 글 스테이징 후 원본 프로토콜의 전체 아카이브 CI로 확인한다. 원본 README의 사전 중복 확인용 URL 인덱스는 거기에 적힌 일치 조건(SHA·개수·종료 표식)을 만족할 때만 보조로 한 번 대조한다. 진행 중인 `daily-tech` 변경과 다른 수집 작업의 후보도 가능한 범위에서 확인하고, 확인하지 못한 범위를 보고한다.
 
 이미 등록된 URL은 생성하지 않고 기존 경로를 안내한다. 자동 수집으로 status·수집일 이력·사용자 메모·본문을 갱신하지 않는다. 특정 기존 문서 개선을 명시적으로 요청받았을 때만 원본의 별도 검토 절차와 보존 규칙을 따른다.
 
@@ -54,7 +55,8 @@ description: 국내 IT 기업 기술 블로그와 신뢰할 수 있는 한국어
 
 1. 원문과 문서를 대조해 제목·날짜·주장·단위·조건·출처를 확인한다. Frontmatter, 태그, 이름/경로, 원문 링크와 Markdown fence·표를 검사한다. 코드·이미지·Mermaid는 포함한 것만 적합한 검사/렌더러로 검증하고, 실제 실행·Obsidian 렌더링을 확인하지 못했으면 명시한다. 검사기 통과가 내용 정확성이나 외부 이미지 지속성을 증명하지 않는다.
 2. 검토한 원본 `python scripts/validate_daily_tech.py`로 전체 기존·신규 노트와 URL을 검사한다. 저장 단계에서는 원본 `python scripts/preflight_daily_tech.py --base-ref origin/main` 및 CI 계약도 적용한다. 실행 환경이 없으면 검증 미실행 초안으로 반환하고 저장 성공을 주장하지 않는다. 원격 CI가 로컬 검사로 대체되었다고 하지 않는다.
-3. 기본 산출물은 검토 가능한 새 문서와 선정/제외 이유다. 탐색·초안 요청만으로 원격 게시를 허용했다고 추정하지 않는다. 유효한 요청/상시 지시가 저장을 허용할 때만 기존 프로토콜을 따른다. 이 스킬 개발 저장소의 `dev` 지시와 아카이브 저장소의 `daily-tech` 규칙을 혼동하지 않는다.
-4. 스케줄러를 생성·수정·재실행하거나 기존 staging을 덮어쓰지 않는다. **`daily-tech`가 main의 조상이고 ahead=0인 단순 behind 상태는 충돌이 아니다.** 기존 작업 보존 여부를 확인한 뒤 비강제 fast-forward로 최신 main에 맞출 수 있다. 미병합 변경(ahead>0)·분기·동시 작업 또는 기준 SHA/CI 상태가 불명확하면 보류하고 reset/force push를 하지 않는다. 승인된 저장에서도 새 기사만 추가하며 최신 main 대조, 정확한 staging SHA의 CI, 추가 전용 preflight, 비강제 반영과 사후 확인은 원본 계약대로 수행한다. 실패·중복·충돌·응답 유실 시 실제 원격 결과부터 확인하고, 강제 push·검증 우회·기존 파일 수정으로 해결하지 않는다.
+3. 기본 산출물은 검토 가능한 새 문서와 선정/제외 이유다. 탐색·초안 요청만으로 원격 게시를 허용했다고 추정하지 않는다. 유효한 요청/상시 지시가 저장을 허용할 때만 기존 프로토콜을 따른다. 스킬을 개발하는 저장소의 브랜치 지시와 아카이브 저장소의 `daily-tech` 규칙을 혼동하지 않는다.
+4. 스케줄러를 생성·수정·재실행하거나 기존 staging을 덮어쓰지 않는다. `daily-tech`는 상시 브랜치가 아니라 **저장할 때마다 최신 `main`에서 만들고 반영을 확인한 뒤 삭제하는 임시 브랜치**다. 이미 남아 있으면 미반영 작업부터 확인한다. `main`의 조상이고 ahead=0이면 잃을 작업이 없으므로 비강제 fast-forward로 최신 `main`에 맞춰 이어 쓸 수 있다. 미병합 변경(ahead>0)·분기·동시 작업 또는 기준 SHA/CI 상태가 불명확하면 보존하고 보류하며 reset/force push를 하지 않는다.
+5. 승인된 저장에서도 새 기사만 추가한다. 추가 전용 preflight와 마지막 staging SHA의 CI 성공, `main` 불변을 확인한 경우에만 PR 없이 비강제 fast-forward로 반영하고 `main`의 결과를 다시 조회한다. 그 뒤 원격 `daily-tech`가 검증한 SHA 그대로일 때만 삭제하고 브랜치 목록을 확인한다. 삭제할 수 없으면 저장 성공과 정리 미완료를 구분한다. 실패·중복·충돌·응답 유실 시 실제 원격 결과부터 확인하고, 강제 push·검증 우회·기존 파일 수정으로 해결하지 않는다.
 
-최종 보고에는 선정/중복 제외/접근 실패, 생성 경로와 출처, 수행한 검증과 미확인 범위, 실제 저장 여부를 간결하게 적는다. 테스트에서는 임시 복제본/출력 경로만 사용하고 실제 아카이브·스케줄러를 변경하지 않는다.
+최종 보고에는 선정/중복 제외/접근 실패, 생성 경로와 출처, 수행한 검증과 미확인 범위, 실제 저장 여부와 임시 브랜치 정리 여부를 간결하게 적는다. 테스트에서는 임시 복제본/출력 경로만 사용하고 실제 아카이브·스케줄러를 변경하지 않는다.

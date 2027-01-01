@@ -5,18 +5,6 @@
   },
   "plugins": [
     {
-      "name": "wiki-capture",
-      "source": {
-        "source": "local",
-        "path": "./plugins/wiki-capture"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
       "name": "reverse-engineering",
       "source": {
         "source": "local",
